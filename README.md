@@ -116,7 +116,7 @@ python -m rsi_engine.xmarket.analyze --runs work/runs/formal --pilot-runs work/r
 BUNDLES=/big/disk/bundles PROVIDER=$PWD/work/provider_v3 PYTHON=$(which python) bash scripts/setup_paths.sh --apply
 bash scripts/rebuild_data.sh download     # Qlib public CN bundle (+ Yahoo collector update to 2025-06-30)
 bash scripts/rebuild_data.sh dev          # cut at 2025-06-30
-TUSHARE_TOKEN=... bash scripts/rebuild_data.sh index   # add CSI100 index sh000903 (Tushare Pro)
+bash scripts/rebuild_data.sh index        # add CSI100 index sh000903 from the public CSIndex endpoint (no account)
 bash scripts/rebuild_data.sh check        # per-file comparison with the study's provider
 bash scripts/rebuild_data.sh recipes      # parent recipes vs freeze (needs only the calendar)
 BUNDLES=/big/disk/bundles bash scripts/rebuild_data.sh bundles   # 3 pilot + 15 new bundles, compared with bundles.json
@@ -167,12 +167,10 @@ python scripts/export_daily_ic.py --runs rsi_runs/xmarket/formal_001 --pilot-run
 
 ## Known gaps
 
-- **Byte-identical market data is not guaranteed.** The Qlib public CN bundle is a moving snapshot; the CSI100 index
-  series (sh000903) comes from Tushare Pro, which needs a (free) account token. See docs/DATA.md.
-- **The private paper copy (`E3S_PAPER`).** During the study the env var `E3S_PAPER` pointed at a copy of the
-  CMR-Net paper code outside the repository. `scripts/make_e3s_paper.sh` recreates it from the supplement tree
-  according to the run records; its CMR-Net files have not been checked byte-for-byte against that copy
-  (docs/CLOSURE.md).
+- **Byte-identical market data is not guaranteed.** The CSI100 index series (sh000903) is rebuilt from the public
+  CSIndex endpoint, which agrees with the study's Tushare copy to rounding (at most 0.0054 index points); see docs/DATA.md.
+- **The private paper copy (`E3S_PAPER`)** used during training was checked on 2026-12-11: its CMR-Net files are
+  byte-identical to the ones shipped here (docs/CLOSURE.md).
 - The hard-coded absolute paths of the frozen code (listed in `scripts/setup_paths.sh`) need links or a container.
 - GPU training need not be bitwise reproducible across hardware, drivers or library versions. The study checked
   same-seed reproducibility on its own machine before training (preregistration sections 0 and 9) and records a

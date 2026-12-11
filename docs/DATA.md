@@ -29,7 +29,8 @@ provider_v3            (the provider of the study; calendar 2005-01-04 .. 2025-0
 
 The three market indexes used as market features are `sh000300` (CSI300), `sh000903` (CSI100) and `sh000905`
 (CSI500) (`qlib_ext/MASTERTSDatasetH_close.py`, `MARKET_INDEXES`). The Qlib CN bundle on the study machine had no
-usable `sh000903` series, hence the Tushare supplement.
+usable `sh000903` series, hence the supplement. The study fetched it from Tushare Pro; for reconstruction this
+release uses the index publisher's public endpoint instead (section 2, step 3), which needs no account.
 
 ### Checksums recorded for others to compare (read-only, on the study machine, 2026-12-11)
 
@@ -78,12 +79,22 @@ you want to build bundles (the builders write to hard-coded `/data/rsi_export/..
    *Open point:* the exact download/update commands that produced the study's `cn_data` (created 2024-12-15,
    last updated 2026-01-06) were not recorded in the repository; the authors should add them.
 2. **Cut at 2025-06-30.** `python rsi_engine/seal/build_dev_provider.py --source <cn_data> --out <dev> --cutoff 2025-06-30`.
-3. **CSI100 index.** `export TUSHARE_TOKEN=...` (Tushare Pro account; the token is read from the environment and
-   only sent to the `index_daily` API), then
-   `python rsi_engine/specpilot/complete_market_index.py fetch --base-provider <dev> --start 2009-01-01 --end 2025-06-30 --out <fetch>` and
-   `python rsi_engine/specpilot/complete_market_index.py patch --base-provider <dev> --fetched <fetch> --out <provider_v3>`.
+3. **CSI100 index (public, no account).** `python scripts/fetch_csi100_csindex.py fetch --base-provider <dev> --out <fetch>`
+   and `python scripts/fetch_csi100_csindex.py patch --base-provider <dev> --fetched <fetch> --out <provider_v3>`. The
+   script reads the China Securities Index endpoint
+   `https://www.csindex.com.cn/csindex-home/perf/index-perf?indexCode=000903&startDate=...&endDate=...` (the index is
+   now named CSI A100; same code and history), keeps the provider's trading days (the endpoint also returns some
+   holidays, with null values), overlaps its yearly windows because a window ending on 31 December can omit that day,
+   and converts turnover from 100-million CNY to CNY. Measured against the study's Tushare-based files on all 4,004
+   trading days (2009-01-05 .. 2025-06-30, fetched 2026-12-11): volume and factor are byte-identical; open, high,
+   low and close differ by at most 0.0054 index points (CSIndex rounds to two decimals); amount differs by at most a
+   relative 3.7e-05 (two-decimal rounding of 100-million CNY). `data/provider_checksums/csindex_sh000903_expected.json`
+   records these numbers and the sha256 a public rebuild should reproduce. The study's original route is kept as
+   `rebuild_data.sh index_tushare` (Tushare Pro token, read from the environment only).
+
 4. **Check the provider.** `python scripts/check_provider.py --provider <provider_v3> --report diff.json` compares
-   every file with the study's checksums and prints equal/different/missing counts per field.
+   every file with the study's checksums and prints equal/different/missing counts per field; for the seven
+   `sh000903` files it also accepts the public CSIndex rebuild hashes and reports how many files matched those.
 5. **Check the recipes.** `python scripts/check_parent_recipes.py --provider <provider_v3>` derives every bundle's
    `parent_recipe.json` from `configs/e3_struct_v3_parent_recipe.json` and the calendar and compares it with the
    freeze. On the study's provider all 18 match.
@@ -104,9 +115,10 @@ you want to build bundles (the builders write to hard-coded `/data/rsi_export/..
   history, corporate-action factors and delisting coverage. A bundle downloaded later can differ in prices,
   adjustment factors, calendars and constituent intervals, and any such difference changes Alpha158 features and
   the daily cross-sections.
-- **Tushare.** The CSI100 series needs a Tushare Pro token. It is free to register, but it is an account-gated
-  source; this is the one input that is not downloadable anonymously. The fetch archive of the study (raw API
-  responses) is not redistributed under the source's terms.
+- **CSI100 from a public source.** The public CSIndex series agrees with the study's Tushare copy only to rounding
+  (step 3), so a provider rebuilt from public sources differs from the study's in five `sh000903` files, and every
+  bundle whose market features read that series differs accordingly. The differences are at the 1e-6 relative level.
+  The study's Tushare fetch archive is not redistributed.
 - **What to do with a non-identical rebuild.** `check_provider.py` and `check_bundles.py` localise the
   differences. A rebuild with differences supports a methodological rerun of the study, not an exact numerical
   replication; the released daily IC (`data/daily_ic/`) is the exact record of what was observed and is sufficient

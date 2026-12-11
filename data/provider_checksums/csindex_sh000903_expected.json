@@ -1,0 +1,75 @@
+{
+ "description": "sha256 of the seven features/sh000903 files that scripts/fetch_csi100_csindex.py writes from the public CSIndex data (fetched 2026-12-11), and their differences from the files used in the study (provider_v3, fetched from Tushare Pro).",
+ "fetch": {
+  "source": "CSIndex public index-perf endpoint",
+  "rows": 4004,
+  "start": "2009-01-01",
+  "end": "2025-06-30",
+  "csv_sha256": "fa6244dd77c830bee4fff02d6a23adeec6a9f3ef8472ada94954d42b0eaa1555",
+  "calendar_sha256": "8bffaf23ad01633b8dc90259d5e6ea85bd26294c78cc64307f75f0e9a8018dd3"
+ },
+ "files": {
+  "amount.day.bin": {
+   "sha256_csindex": "15ec97052547c896d20e87ee85489e53ec9c87dd235991855e73b4f976c947b3",
+   "sha256_study": "dcfb44516d0dcec264eb3e21446d48ee6fe68074184bdaf673fe8ccd3a7c510e",
+   "identical_values": 31,
+   "values": 4004,
+   "max_abs_diff": 524288.0,
+   "max_rel_diff": 3.6665827561131834e-05
+  },
+  "close.day.bin": {
+   "sha256_csindex": "41d53e72f8f82d5efcc9a171f7b755b69de0419feaee67796ad9c22755fccff9",
+   "sha256_study": "409b3dfa4f35c69b9faa5b00cf0b258ee12303a678e157b7c599ff5bd3271af5",
+   "identical_values": 220,
+   "values": 4004,
+   "max_abs_diff": 0.00537109375,
+   "max_rel_diff": 2.575806778807242e-06
+  },
+  "factor.day.bin": {
+   "sha256_csindex": "ec85eb300c67fc348dfea65459b89306bb72ecad3008d12ac8d14dafdb8d4bce",
+   "sha256_study": "ec85eb300c67fc348dfea65459b89306bb72ecad3008d12ac8d14dafdb8d4bce",
+   "identical_values": 4004,
+   "values": 4004,
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0
+  },
+  "high.day.bin": {
+   "sha256_csindex": "2d9e0668a83fcb82fb359bd9b320ba00dce3da55215fd8fedc02201601799824",
+   "sha256_study": "3cb1b295cf16349ff4493ffa54c963fa6bf29375bbecbe33ea4b336a909b563e",
+   "identical_values": 218,
+   "values": 4004,
+   "max_abs_diff": 0.00537109375,
+   "max_rel_diff": 2.5391125516755853e-06
+  },
+  "low.day.bin": {
+   "sha256_csindex": "f60b4de960dcb1cc1b2d201dcb815811563bc842f12e0f414dd1d4bc4b1bde26",
+   "sha256_study": "aab9749c6be4dccffb38f9f20b6c799c9c77a62925b7439fbfd85bdf2cde2070",
+   "identical_values": 242,
+   "values": 4004,
+   "max_abs_diff": 0.00537109375,
+   "max_rel_diff": 2.5737143974870254e-06
+  },
+  "open.day.bin": {
+   "sha256_csindex": "9576b79f3e6b99ed7ba72923d52c2b06154d162f32fe6a1143b0c8ab6c7f161b",
+   "sha256_study": "f181167e6f84959013a54a5c9082745da3e1419bf04d06d82425825b324ba3c8",
+   "identical_values": 247,
+   "values": 4004,
+   "max_abs_diff": 0.00537109375,
+   "max_rel_diff": 2.6319394453643394e-06
+  },
+  "volume.day.bin": {
+   "sha256_csindex": "691ff829619069613a9c793a126cbb60a5e91f2c0d7acc3c73a54d3d3e350cb2",
+   "sha256_study": "691ff829619069613a9c793a126cbb60a5e91f2c0d7acc3c73a54d3d3e350cb2",
+   "identical_values": 4004,
+   "values": 4004,
+   "max_abs_diff": 0.0,
+   "max_rel_diff": 0.0
+  }
+ },
+ "tolerance": {
+  "price_max_abs_points": 0.006,
+  "volume": "exact",
+  "factor": "exact",
+  "amount_max_rel": 5e-05
+ }
+}

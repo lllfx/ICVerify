@@ -1,13 +1,15 @@
 #!/usr/bin/env bash
 # Rebuild the study's Qlib provider (provider_v3) and its 18 data bundles from public sources, then check them.
 # Read docs/DATA.md first: the public Qlib CN bundle is a moving snapshot, so a byte-identical provider is not
-# guaranteed, and the CSI100 index series comes from Tushare Pro (needs a free account token).
+# guaranteed.  The CSI100 index series comes from the public CSIndex endpoint (no account); the study itself used a
+# Tushare Pro copy that agrees with it to rounding (docs/DATA.md), available as the optional step index_tushare.
 #
 # Steps (each can be run alone: bash scripts/rebuild_data.sh <step>):
 #   download  Qlib public CN daily bundle into $QLIB_CN (python -m qlib.run.get_data), then optionally update it with
 #             Qlib's Yahoo collector (upstream qlib/scripts/data_collector/yahoo) until it covers 2025-06-30
 #   dev       cut it at 2025-06-30            -> $WORK/cn_data_dev_20250630   (rsi_engine/seal/build_dev_provider.py)
-#   index     add the CSI100 index sh000903    -> $PROVIDER                    (rsi_engine/specpilot/complete_market_index.py)
+#   index     add the CSI100 index sh000903 from CSIndex -> $PROVIDER         (scripts/fetch_csi100_csindex.py)
+#   index_tushare  the study's original route via Tushare Pro (needs TUSHARE_TOKEN; rsi_engine/specpilot/complete_market_index.py)
 #   check     compare $PROVIDER with data/provider_checksums                  (scripts/check_provider.py)
 #   recipes   derive each bundle's parent_recipe.json and compare with the freeze (scripts/check_parent_recipes.py)
 #   bundles   build the 3 pilot bundles (CSI300 T1-T3 = Y2022-Y2024) and the 15 new bundles, then compare with
@@ -16,7 +18,7 @@
 #
 # Environment: QLIB_CN (default ~/.qlib/qlib_data/cn_data), WORK (default ./work), PROVIDER (default
 # $WORK/provider_v3), BUNDLES (directory that /data/rsi_export/{xmarket,aprime} link to), PYTHON (default python),
-# TUSHARE_TOKEN (index step only; never put it on the command line or in a file under version control).
+# TUSHARE_TOKEN (index_tushare only; never put it on the command line or in a file under version control).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
@@ -42,6 +44,12 @@ do_dev() {
   "$PY" rsi_engine/seal/build_dev_provider.py --source "$QLIB_CN" --out "$DEV" --cutoff 2025-06-30
 }
 do_index() {
+  "$PY" scripts/fetch_csi100_csindex.py fetch --base-provider "$DEV" --start 2009-01-01 --end 2025-06-30 \
+    --out "$WORK/index_fetch_csindex"
+  "$PY" scripts/fetch_csi100_csindex.py patch --base-provider "$DEV" --fetched "$WORK/index_fetch_csindex" \
+    --out "$PROVIDER"
+}
+do_index_tushare() {
   : "${TUSHARE_TOKEN:?export TUSHARE_TOKEN in this shell (Tushare Pro index_daily); it is read from the environment only}"
   "$PY" rsi_engine/specpilot/complete_market_index.py fetch --base-provider "$DEV" --start 2009-01-01 --end 2025-06-30 \
     --out "$WORK/index_fetch"
@@ -69,7 +77,8 @@ do_bundles() {
 }
 
 case "$step" in
-  download) do_download ;; dev) do_dev ;; index) do_index ;; check) do_check ;; recipes) do_recipes ;;
+  download) do_download ;; dev) do_dev ;; index) do_index ;; index_tushare) do_index_tushare ;; check) do_check ;;
+  recipes) do_recipes ;;
   bundles) do_bundles ;;
   all) do_download; do_dev; do_index; do_check; do_recipes; do_bundles ;;
   *) echo "unknown step: $step"; exit 2 ;;
