@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.e3s_paper/
+work/
+build/
+*.egg-info/
+AAAI27_Code_and_Data_Supplement_20260729/third_party/qlib/qlib/data/_libs/*.so
+AAAI27_Code_and_Data_Supplement_20260729/third_party/qlib/qlib/data/_libs/*.cpp
+.env
+.env.*

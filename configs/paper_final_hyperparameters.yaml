@@ -1,0 +1,225 @@
+schema_version: 1
+paper: "Coarse Trends as References: Signal Purification for Stock Return Prediction"
+purpose: "Machine-readable manifest of the active settings used for the paper tables."
+license: MIT
+
+common:
+  lookback: 20
+  target_horizon: 5
+  holding_intervals: 4
+  stock_features: 158
+  optimizer: Adam
+  loss: daily_cross_sectional_mse
+  max_epochs: 20
+  checkpoint_criterion: validation_IC
+  checkpoint_first_eligible_epoch_index: 2
+  early_stopping_patience: 5
+  gradient_clip_value: 3.0
+  batch_unit: one_trading_day
+  data_loader_batch_size: 1
+  seeds: [0, 1, 2023, 2024, 2025]
+  cudnn_deterministic: true
+  label: "Ref($close, -5) / Ref($close, -1) - 1"
+  preprocessing:
+    features: RobustZScoreNorm_clip_then_Fillna
+    training_labels: DropnaLabel_then_drop_extreme_then_daily_cross_sectional_zscore
+
+market_specific_cmr:
+  csi300:
+    down_count: 1
+    delays: [1, 5]
+  csi800:
+    down_count: 2
+    delays: [1, 3, 5]
+  sp500:
+    down_count: 2
+    delays: [1, 3, 5]
+    selection_note: transferred_from_csi800_without_sp500_test_tuning
+
+market_specific_baseline_variants:
+  sp500:
+    GRU:
+      source: paper_baselines.sp500_gru.GRU
+      recurrent_dropout: 0.1
+      checkpoint_note: historical_formal_sp500_implementation
+    MASTER:
+      source: paper_baselines.sp500_master.MASTER
+      feature_gate_parameters_retained: true
+      feature_gate_applied: false
+      checkpoint_note: historical_formal_sp500_implementation
+
+models:
+  GRU:
+    source: src.last_model.GRU
+    learning_rate: 1.0e-5
+    active_parameters:
+      input_features: 158
+      hidden_size: 256
+      recurrent_layers: 2
+      recurrent_dropout: 0.0
+      output_size: 1
+
+  MASTER:
+    source: src.master.MASTER
+    learning_rate: 1.0e-5
+    active_parameters:
+      stock_features: 158
+      market_context_features: 63
+      market_context_slice: [158, 221]
+      d_model: 256
+      temporal_heads: 4
+      cross_stock_heads: 2
+      temporal_dropout: 0.5
+      cross_stock_dropout: 0.5
+      gate_temperature_beta: 5
+      temporal_blocks: 1
+      cross_stock_blocks: 1
+
+  TimeMixer:
+    source: src.TimeMixer.TimeMixer
+    learning_rate: 1.0e-4
+    active_parameters:
+      input_features: 158
+      seq_len: 20
+      pred_len: 1
+      d_model: 256
+      d_ff: 256
+      encoder_layers: 2
+      moving_average: 5
+      down_sampling_layers: 1
+      down_sampling_window: 2
+      down_sampling_method: avg
+      channel_independence: 0
+      dropout: 0.1
+      factor: 3
+
+  iTransformer:
+    source: src.iTransformer.iTransformer
+    learning_rate: 1.0e-4
+    active_parameters:
+      input_features: 158
+      seq_len: 20
+      pred_len: 1
+      d_model: 256
+      d_ff: 256
+      encoder_layers: 2
+      attention_heads: 4
+      factor: 3
+      dropout: 0.1
+      activation: gelu
+
+  DUET:
+    source: src.duet.DUET
+    learning_rate: 1.0e-4
+    active_parameters:
+      input_features: 158
+      seq_len: 20
+      pred_len: 1
+      d_model: 256
+      d_ff: 512
+      encoder_layers: 1
+      attention_heads: 1
+      attention_dropout: 0.3
+      head_dropout: 0.1
+      experts: 3
+      patch_len: 5
+      top_k: 1
+      moving_average: 5
+      hidden_size: 256
+      channel_independence: 0
+      noisy_gating: true
+      normalization: true
+
+  LIFT:
+    source: src.LIFT.LIFT
+    learning_rate: 1.0e-5
+    active_parameters:
+      input_features: 158
+      seq_len: 20
+      pred_len: 1
+      backbone: TransformerEncoder
+      d_model: 256
+      attention_heads: 4
+      encoder_layers: 1
+      transformer_ffn: 2048
+      dropout: 0.1
+      leader_num: 5
+      state_num: 8
+      temperature: 1.0
+
+  CMR-Net:
+    source: src.DownGate.DownGate
+    learning_rate: 1.0e-5
+    active_parameters:
+      stock_features: 158
+      close_feature_index: -1
+      seq_len: 20
+      d_model: 256
+      average_pool_kernel: 2
+      average_pool_stride: 2
+      csa_attention_heads: 4
+      csa_attention_dropout: 0.1
+      backbone_temporal_heads: 4
+      backbone_cross_stock_heads: 4
+      backbone_dropout: 0.1
+      separate_csa_mrg_backbones: true
+      branch_output_size: 1
+      fusion: linear
+
+development_search:
+  selection_metric: validation_IC
+  test_data_used_for_selection: false
+  learning_rate:
+    candidates: [1.0e-5, 1.0e-4]
+    selected:
+      GRU: 1.0e-5
+      MASTER: 1.0e-5
+      TimeMixer: 1.0e-4
+      iTransformer: 1.0e-4
+      DUET: 1.0e-4
+      LIFT: 1.0e-5
+      CMR-Net: 1.0e-5
+  csa_down_count:
+    candidates: [0, 1, 2, 3]
+    selected:
+      csi300: 1
+      csi800: 2
+      sp500: 2
+    selection_note: "CSI300/CSI800 use seed-0 validation IC; S&P 500 transfers CSI800."
+  csi300_delay_set:
+    candidates: [[1, 5], [1, 3, 5]]
+    selected: [1, 5]
+    selection_note: "Matched-depth seed-0 validation IC; no test feedback."
+  epoch_checkpoint:
+    candidate_epoch_indices: [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    selected_by: highest_validation_IC_before_patience_5
+  fixed_single_candidate_parameters:
+    - lookback
+    - target_horizon
+    - optimizer
+    - loss
+    - gradient_clip_value
+    - all_model_architecture_fields_listed_above
+  diagnostic_only_not_model_selection:
+    single_delays: [[3], [5]]
+    expanded_delay_sets: [[1, 3, 5, 7], [1, 5, 10]]
+    target_horizons: [5, 10]
+
+environment:
+  operating_system: Ubuntu_20.04.3_LTS
+  cpu: "2 x Intel Xeon Platinum 8358P (64 physical cores, 128 threads)"
+  system_memory: 1_TiB
+  gpu: "8 x NVIDIA A800-SXM4-80GB"
+  gpu_usage: "one GPU per run; seeds/configurations parallelized as independent processes"
+  nvidia_driver: 580.173.02
+  python: 3.10.13
+  pytorch: 2.1.1+cu118
+  cuda_runtime: 11.8
+  cudnn: 8.7.0
+  qlib: 0.9.3.99
+  numpy: 1.23.5
+  pandas: 1.5.3
+  scipy: 1.15.3
+  scikit_learn: 1.4.1.post1
+  portable_install_spec: requirements_portable.txt
+  raw_environment_snapshot: requirements_freeze.txt

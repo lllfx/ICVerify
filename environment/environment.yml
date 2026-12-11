@@ -1,0 +1,9 @@
+# Conda environment equivalent to the study environment ("mamba_qlib_26").  Exact pins are in requirements.txt.
+name: icverify
+channels:
+  - conda-forge
+dependencies:
+  - python=3.10.13
+  - pip
+  - pip:
+      - -r requirements.txt

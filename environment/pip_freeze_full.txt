@@ -1,0 +1,222 @@
+absl-py==2.2.2
+aiohappyeyeballs==2.6.1
+aiohttp==3.11.16
+aiosignal==1.3.2
+alembic==1.18.3
+annotated-types==0.7.0
+appdata==2.2.1
+asttokens @ file:///opt/conda/conda-bld/asttokens_1646925590279/work
+async-timeout==5.0.1
+attrs==23.2.0
+Automat==22.10.0
+axial-positional-embedding==0.2.1
+beautifulsoup4==4.15.0
+bidict==0.23.1
+blosc2==2.7.1
+Bottleneck==1.3.8
+bs4==0.0.2
+buildtools==1.0.6
+causal-conv1d==1.2.0.post2
+certifi==2022.12.7
+cffi==2.0.0
+charset-normalizer==2.1.1
+clarabel==0.11.1
+click==8.3.1
+cloudpickle==2.2.1
+colorama==0.4.6
+CoLT5-attention==0.10.20
+comm @ file:///croot/comm_1709322850197/work
+conda-pack @ file:///home/conda/feedstock_root/build_artifacts/conda-pack_1734292804024/work
+constantly==23.10.4
+contourpy==1.2.0
+cryptography==46.0.4
+cvxpy==1.7.5
+cycler==0.12.1
+Cython==3.2.2
+databricks-cli==0.18.0
+debugpy @ file:///croot/debugpy_1690905042057/work
+decorator @ file:///opt/conda/conda-bld/decorator_1643638310831/work
+diffusers==0.30.3
+dill==0.4.1
+docker==6.1.3
+docopt==0.6.2
+docopt-ng==0.9.0
+easydict==1.13
+einops==0.8.0
+einx==0.3.0
+entrypoints==0.4
+et_xmlfile==2.0.0
+exceptiongroup @ file:///croot/exceptiongroup_1706031385326/work
+executing @ file:///opt/conda/conda-bld/executing_1646925071911/work
+fastdtw==0.3.4
+filelock==3.9.0
+filterpy==1.4.5
+fire==0.7.1
+Flask==2.2.5
+fonttools==4.49.0
+frozendict==2.4.6
+frozenlist==1.5.0
+fsspec==2024.2.0
+furl==2.1.3
+future==1.0.0
+gitdb==4.0.12
+GitPython==3.1.45
+greenlet==3.0.3
+grpcio==1.71.0
+gunicorn==20.1.0
+gym==0.26.2
+gym-notices==0.1.0
+h11==0.16.0
+huggingface-hub==0.25.2
+hyperlink==21.0.0
+hyperopt==0.1.2
+idna==3.4
+importlib-metadata==5.2.0
+incremental==22.10.0
+iniconfig==2.0.0
+ipykernel @ file:///croot/ipykernel_1705933831282/work
+ipython @ file:///croot/ipython_1704833016303/work
+itsdangerous==2.2.0
+jedi @ file:///tmp/build/80754af9/jedi_1644315229345/work
+Jinja2==3.0.3
+joblib==1.3.2
+jsonpickle==4.1.1
+jupyter_client @ file:///croot/jupyter_client_1699455897726/work
+jupyter_core @ file:///croot/jupyter_core_1698937308754/work
+kiwisolver==1.4.5
+lightgbm==4.6.0
+lightning-utilities==0.14.3
+llvmlite==0.42.0
+local-attention==1.9.0
+loguru==0.7.3
+lxml==6.1.1
+Mako==1.3.10
+mamba-ssm==1.2.0.post1
+Markdown==3.7
+MarkupSafe==2.1.3
+mathtranslate==3.1.2
+matplotlib==3.8.3
+matplotlib-inline @ file:///opt/conda/conda-bld/matplotlib-inline_1662014470464/work
+mlflow==1.30.0
+mpmath==1.3.0
+msgpack==1.1.2
+mtranslate==1.8
+multidict==6.3.2
+munch==4.0.0
+narwhals==2.16.0
+ndindex==1.10.1
+nest-asyncio @ file:///croot/nest-asyncio_1708532673751/work
+networkx==3.2.1
+ninja==1.11.1.1
+numba==0.59.0
+numexpr==2.14.1
+numpy==1.23.5
+oauthlib==3.3.1
+opencv-python==4.9.0.80
+openpyxl==3.1.5
+orderedmultidict==1.0.1
+osqp==1.1.0
+packaging==21.3
+pandas==1.5.3
+parso @ file:///opt/conda/conda-bld/parso_1641458642106/work
+patool==2.2.0
+patsy==0.5.6
+pexpect @ file:///tmp/build/80754af9/pexpect_1605563209008/work
+pillow==10.2.0
+platformdirs @ file:///croot/platformdirs_1692205439124/work
+plotly==6.5.2
+pluggy==1.4.0
+pmdarima==2.0.4
+product-key-memory==0.2.10
+prometheus_client==0.24.1
+prometheus_flask_exporter==0.23.2
+prompt-toolkit @ file:///croot/prompt-toolkit_1704404351921/work
+propcache==0.3.1
+protobuf==4.25.8
+psutil @ file:///opt/conda/conda-bld/psutil_1656431268089/work
+ptyprocess @ file:///tmp/build/80754af9/ptyprocess_1609355006118/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl
+pure-eval @ file:///opt/conda/conda-bld/pure_eval_1646925070566/work
+py-cpuinfo==9.0.0
+pycparser==3.0
+pydantic==2.12.5
+pydantic_core==2.41.5
+Pygments @ file:///croot/pygments_1684279966437/work
+PyJWT==2.11.0
+pymongo==3.7.2
+pyparsing==3.1.2
+pytest==8.1.1
+python-dateutil @ file:///tmp/build/80754af9/python-dateutil_1626374649649/work
+python-engineio==4.13.0
+python-redis-lock==4.0.0
+python-socketio==5.16.0
+pytorch-lightning==2.5.1
+pytorch-wavelets==1.3.0
+pytz==2022.7.1
+PyWavelets==1.8.0
+PyYAML==6.0.1
+pyzmq @ file:///croot/pyzmq_1705605076900/work
+querystring-parser==1.2.4
+redis==7.1.0
+redo==2.0.4
+reformer-pytorch==1.4.4
+regex==2023.12.25
+requests==2.28.1
+ruamel.yaml==0.17.36
+ruamel.yaml.clib==0.2.15
+sacred==0.8.7
+safetensors==0.4.2
+schedule==1.2.2
+scikit-base==0.7.5
+scikit-learn==1.4.1.post1
+scipy==1.15.3
+scs==3.2.11
+seaborn==0.13.2
+sentry-sdk==2.47.0
+simple-websocket==1.1.0
+simplejson==3.19.2
+six @ file:///tmp/build/80754af9/six_1644875935023/work
+sktime==0.27.0
+smmap==5.0.2
+soupsieve==2.9.1
+SQLAlchemy==1.4.54
+sqlparse==0.5.5
+stack-data @ file:///opt/conda/conda-bld/stack_data_1646927590127/work
+statsmodels==0.14.1
+sympy==1.12
+tables==3.10.1
+tabulate==0.9.0
+tensorboard==2.19.0
+tensorboard-data-server==0.7.2
+termcolor==3.3.0
+threadpoolctl==3.3.0
+timm==0.4.12
+tokenizers==0.15.2
+tomli==2.0.1
+toolz==0.12.1
+torch==2.1.1+cu118
+torchaudio==2.1.1+cu118
+torchmetrics==1.7.0
+torchvision==0.16.1+cu118
+tornado @ file:///croot/tornado_1696936946304/work
+tqdm==4.66.2
+traitlets @ file:///croot/traitlets_1671143879854/work
+transformers==4.38.2
+triton==2.1.0
+tushare==1.4.29
+Twisted==24.3.0
+typing-inspection==0.4.2
+typing_extensions==4.15.0
+tzdata==2024.1
+urllib3==1.26.13
+vector-quantize-pytorch==1.18.5
+wandb==0.23.1
+wcwidth @ file:///Users/ktietz/demo/mc3/conda-bld/wcwidth_1629357192024/work
+websocket-client==1.9.0
+Werkzeug==3.1.3
+wrapt==1.17.3
+wsproto==1.3.2
+xlrd==2.0.2
+yarl==1.18.3
+zipp==3.20.2
+zope.interface==6.2
+# pyqlib==0.9.3.99 was installed in editable mode from the vendored copy AAAI27_Code_and_Data_Supplement_20260729/third_party/qlib (pip install -e).

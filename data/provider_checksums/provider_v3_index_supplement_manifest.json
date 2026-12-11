@@ -1,0 +1,29 @@
+{
+  "source": "Tushare Pro index_daily",
+  "ts_code": "000903.SH",
+  "base_provider": "/data/rsi_export/cn_data_dev_20250630",
+  "fetch_manifest_sha256": "90e1e48a1f0641a611dcd46be1002380ff7f91a7759cfd508abc73e2174e7900",
+  "script_sha256": "46960b8019cfa8abad64e073972507c4f24c409aef3652b03130dfdef198a4f2",
+  "rows": 4004,
+  "start": "2009-01-05",
+  "end": "2025-06-30",
+  "calendar_offset": 971,
+  "index_files": {
+    "open.day.bin": "f181167e6f84959013a54a5c9082745da3e1419bf04d06d82425825b324ba3c8",
+    "high.day.bin": "3cb1b295cf16349ff4493ffa54c963fa6bf29375bbecbe33ea4b336a909b563e",
+    "low.day.bin": "aab9749c6be4dccffb38f9f20b6c799c9c77a62925b7439fbfd85bdf2cde2070",
+    "close.day.bin": "409b3dfa4f35c69b9faa5b00cf0b258ee12303a678e157b7c599ff5bd3271af5",
+    "volume.day.bin": "691ff829619069613a9c793a126cbb60a5e91f2c0d7acc3c73a54d3d3e350cb2",
+    "amount.day.bin": "dcfb44516d0dcec264eb3e21446d48ee6fe68074184bdaf673fe8ccd3a7c510e",
+    "factor.day.bin": "ec85eb300c67fc348dfea65459b89306bb72ecad3008d12ac8d14dafdb8d4bce"
+  },
+  "base_provider_modified": false,
+  "base_files_verified": 57069,
+  "base_file_manifest_sha256": "fdf66823178ff867f984148ed36199136071edcc99c10aa51b1fb2bc65898bc8",
+  "conversion": {
+    "price": "raw_index_points",
+    "volume": "Tushare_lots_times_100",
+    "amount": "Tushare_thousand_CNY_times_1000",
+    "factor": 1.0
+  }
+}

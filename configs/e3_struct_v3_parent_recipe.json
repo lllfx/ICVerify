@@ -1,0 +1,68 @@
+{
+ "parent": {
+  "source": "src.DownGate_static.DownGate_static",
+  "d_model": 256,
+  "down_count": 1,
+  "delays": [
+   1,
+   5
+  ],
+  "optimizer": "Adam",
+  "learning_rate": 1e-05,
+  "max_epochs": 20,
+  "patience": 5,
+  "first_checkpoint_epoch_index": 2,
+  "gradient_clip_value": 3.0,
+  "precision": "float32",
+  "amp": false,
+  "tf32": false,
+  "fit_block": "P_fit",
+  "selection_block": "P_stop",
+  "selection_metric": "mean_daily_IC",
+  "label_drop_fraction_per_tail": 0.025,
+  "label_zscore_ddof": 1,
+  "label_zscore_epsilon": 1e-08,
+  "frozen_eval": true,
+  "parent_weight_inheritance": false
+ },
+ "cpu_threads": 4,
+ "source_contract": "specpilot_v3/data_contract.json (on specpilot_v2/contract_001)",
+ "contract_sha256": "119884eb085f8f3a61097cc8903a16c2aa500573a0324f750f5a0f923538bd4d",
+ "promotion_blocks": [
+  "PROM"
+ ],
+ "split": {
+  "rule": "CMR-Net paper train/valid/test boundaries, each boundary purged so that 5-session labels never cross it",
+  "P_fit": [
+   "2010-01-04",
+   "2023-06-21"
+  ],
+  "P_stop": [
+   "2023-07-03",
+   "2023-12-29"
+  ],
+  "PROM": [
+   "2024-01-09",
+   "2025-06-23"
+  ],
+  "agent_provider_cutoff": "2024-01-08",
+  "promotion_provider_cutoff": "2025-06-30",
+  "sealed_from": "2025-07-01",
+  "decided": "2026-11-10, user decision (boundary option 1)"
+ },
+ "fit_exclude": [
+  [
+   "2020-06-22",
+   "2021-01-08"
+  ],
+  [
+   "2022-02-22",
+   "2022-09-07"
+  ]
+ ],
+ "probe_blocks": [
+  "P_probe1",
+  "P_probe2"
+ ],
+ "v3_contract_sha256": "db02823c2b6b7361a0c5b12a0807be1209ac716418e9caf7c1cf4946e729df63"
+}

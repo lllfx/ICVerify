@@ -1,0 +1,5 @@
+Package: pyqlib
+Version: 0.9.3.99
+Commit: fbd067c0f0a58a9ba0399c5334d588f7f30c9b10
+Scope: Python source snapshot used by the paper environment
+License: MIT; see LICENSE in this directory
