@@ -74,11 +74,9 @@ paper tree `AAAI27_Code_and_Data_Supplement_20260729/`. Which one runs depends o
   paper-tree copies, so pointing `E3S_PAPER` at `AAAI27_Code_and_Data_Supplement_20260729` directly would change
   DUET. `scripts/make_e3s_paper.sh` therefore builds `.e3s_paper/` with the paper tree's `base_model*.py`,
   `src/DownGate*.py` and `third_party/` only. (The paper-tree `layers/` is not shipped for this reason.)
-- **Not verified:** that the private copy's `src/DownGate_static.py`, `src/DownGate.py` and `base_model_qlib.py`
-  are the paper-tree versions (sha256 `e2bd165f…`, `002a67e7…`, `a2b8f921…`) rather than the root versions
-  (`ed7552dd…`, `11e62888…`, `c03e5dba…`). Supporting evidence: earlier committed CMR-Net run summaries of the
-  same project record the paper-tree hashes. The authors can settle it with
-  `sha256sum <E3S_PAPER>/src/DownGate_static.py <E3S_PAPER>/src/DownGate.py <E3S_PAPER>/base_model_qlib.py`.
+- **Verified (2026-12-11):** the private copy used in training holds the paper-tree versions of
+  `src/DownGate_static.py`, `src/DownGate.py` and `base_model_qlib.py` (sha256 `e2bd165f…`, `002a67e7…`, `a2b8f921…`),
+  the same files shipped here; the root versions (`ed7552dd…`, `11e62888…`, `c03e5dba…`) were not used.
 
 ## Hard-coded absolute paths in the code (configuration defaults, kept unchanged)
 
