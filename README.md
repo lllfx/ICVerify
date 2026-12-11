@@ -114,7 +114,7 @@ python -m rsi_engine.xmarket.analyze --runs work/runs/formal --pilot-runs work/r
 
 ```bash
 BUNDLES=/big/disk/bundles PROVIDER=$PWD/work/provider_v3 PYTHON=$(which python) bash scripts/setup_paths.sh --apply
-bash scripts/rebuild_data.sh download     # Qlib public CN bundle (+ Yahoo collector update to 2025-06-30)
+bash scripts/rebuild_data.sh download     # investment_data release 2026-01-06 (sha256-checked; = the study's data)
 bash scripts/rebuild_data.sh dev          # cut at 2025-06-30
 bash scripts/rebuild_data.sh index        # add CSI100 index sh000903 from the public CSIndex endpoint (no account)
 bash scripts/rebuild_data.sh check        # per-file comparison with the study's provider
@@ -185,8 +185,8 @@ python scripts/export_daily_ic.py --runs rsi_runs/xmarket/formal_001 --pilot-run
   Qlib's example config (`third_party/qlib_examples/`, MIT, from Qlib commit `2e9a00a9`), and baseline model and
   layer code that may be adapted from previously released research software (MASTER, TimeMixer, iTransformer,
   DUET, LIFT); their source comments identify the methods and their original terms continue to apply.
-- Market data are not redistributed; they remain under the terms of their sources (Qlib/Yahoo Finance, CSI index
-  data, Tushare).
+- Market data are not redistributed; they remain under the terms of their sources (chenditc/investment_data,
+  Apache-2.0; CSI index data; Tushare for the study's original CSI100 copy).
 
 ## Citation
 

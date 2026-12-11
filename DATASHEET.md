@@ -78,7 +78,8 @@ no person is identified.
 ## Collection process
 
 **How was the data acquired?** By training the models (`rsi_engine/xmarket/run_formal.sh`, queue
-`run_queue.py`, entry `model_job.py`) on data bundles built from a Qlib CN provider cut at 2025-06-30, and scoring
+`run_queue.py`, entry `model_job.py`) on data bundles built from a Qlib-format CN provider cut at 2025-06-30 (release 2026-01-06 of the community
+dataset github.com/chenditc/investment_data, plus the CSI100 index series; docs/DATA.md), and scoring
 each block against the bundle's fixed reference. Each run wrote a `result.json`; `scripts/export_daily_ic.py`
 extracted this table from those files.
 

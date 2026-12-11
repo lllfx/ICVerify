@@ -1,12 +1,10 @@
 #!/usr/bin/env bash
 # Rebuild the study's Qlib provider (provider_v3) and its 18 data bundles from public sources, then check them.
-# Read docs/DATA.md first: the public Qlib CN bundle is a moving snapshot, so a byte-identical provider is not
-# guaranteed.  The CSI100 index series comes from the public CSIndex endpoint (no account); the study itself used a
+# Read docs/DATA.md first.  The CSI100 index series comes from the public CSIndex endpoint (no account); the study itself used a
 # Tushare Pro copy that agrees with it to rounding (docs/DATA.md), available as the optional step index_tushare.
 #
 # Steps (each can be run alone: bash scripts/rebuild_data.sh <step>):
-#   download  Qlib public CN daily bundle into $QLIB_CN (python -m qlib.run.get_data), then optionally update it with
-#             Qlib's Yahoo collector (upstream qlib/scripts/data_collector/yahoo) until it covers 2025-06-30
+#   download  release 2026-01-06 of github.com/chenditc/investment_data (sha256-checked) into $QLIB_CN
 #   dev       cut it at 2025-06-30            -> $WORK/cn_data_dev_20250630   (rsi_engine/seal/build_dev_provider.py)
 #   index     add the CSI100 index sh000903 from CSIndex -> $PROVIDER         (scripts/fetch_csi100_csindex.py)
 #   index_tushare  the study's original route via Tushare Pro (needs TUSHARE_TOKEN; rsi_engine/specpilot/complete_market_index.py)
@@ -32,13 +30,15 @@ step="${1:-all}"
 mkdir -p "$WORK"
 
 do_download() {
-  "$PY" -m qlib.run.get_data qlib_data --target_dir "$QLIB_CN" --region cn --interval 1d
-  last=$(tail -1 "$QLIB_CN/calendars/day.txt")
-  echo "downloaded bundle ends on $last; sha256 of its calendar: $(sha256sum "$QLIB_CN/calendars/day.txt" | cut -c1-64)"
-  echo "the study's source bundle ended on 2026-01-06 with calendar sha256 43741d7d10540daa... (docs/DATA.md)"
-  if [[ "$last" < "2025-06-30" ]]; then
-    echo "the bundle ends before 2025-06-30: update it with Qlib's Yahoo collector (docs/DATA.md, step 1b) and rerun 'dev'"
-  fi
+  # The study's source data is release 2026-01-06 of the community dataset that Qlib's documentation points to
+  # (github.com/chenditc/investment_data, Apache-2.0); all 60,168 files were checked identical on 2026-12-11.
+  local url=https://github.com/chenditc/investment_data/releases/download/2026-01-06/qlib_bin.tar.gz
+  local tgz="$WORK/qlib_bin_2026-01-06.tar.gz"
+  [ -f "$tgz" ] || curl -L --retry 10 -C - -o "$tgz" "$url"
+  echo "556f9da869f01184bd44a1d3f8f9ff8bbdb3b031f8b8fccaaa6b120803ac50e4  $tgz" | sha256sum -c -
+  mkdir -p "$QLIB_CN"
+  tar -xzf "$tgz" -C "$QLIB_CN" --strip-components=1
+  echo "calendar sha256 $(sha256sum "$QLIB_CN/calendars/day.txt" | cut -c1-64) (study: 43741d7d10540daa...)"
 }
 do_dev() {
   "$PY" rsi_engine/seal/build_dev_provider.py --source "$QLIB_CN" --out "$DEV" --cutoff 2025-06-30

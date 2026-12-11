@@ -8,7 +8,9 @@ checksums recorded during the study.
 ## 1. Lineage of the study's provider
 
 ```
-Qlib public CN daily bundle  (~/.qlib/qlib_data/cn_data on the study machine)
+chenditc/investment_data release 2026-01-06, qlib_bin.tar.gz  (sha256 556f9da869f01184bd44a1d3f8f9ff8bbdb3b031f8b8fccaaa6b120803ac50e4;
+  the community Qlib-format CN dataset that Qlib's documentation points to while its official dataset is disabled;
+  Apache-2.0; unpacked to ~/.qlib/qlib_data/cn_data on the study machine; all 60,168 files byte-identical)
   calendar 2005-01-04 .. 2026-01-06, 5,103 days, 6,016 instrument directories
   calendars/day.txt sha256 43741d7d10540daaf4307de6fedbdf90ce2162381f53eb76e8814f221a9b999b
         |
@@ -48,7 +50,7 @@ Study provider `provider_v3`:
 | MANIFEST.json (as shipped, gzip-decompressed) | `46f5bd63cffd66fcfb271265040238227ef34899475908cd9f41ecf99812298a` |
 | index_supplement_manifest.json | `4bccbd60813ef02f6f3ac4f451c71c4f2f9148631de529e84a2e203317820da9` |
 
-Source Qlib bundle (`cn_data`, before the cut; last modified 2026-01-06):
+Source bundle (`cn_data`, before the cut) = investment_data release 2026-01-06 (checked file by file on 2026-12-11):
 
 | file | sha256 |
 |---|---|
@@ -71,13 +73,12 @@ records the Tushare fetch (row count, dates, unit conversion, hashes of the seve
 `scripts/rebuild_data.sh` runs the steps below; each step can be run alone. Run `scripts/setup_paths.sh` first if
 you want to build bundles (the builders write to hard-coded `/data/rsi_export/...` paths).
 
-1. **Qlib CN bundle.** `python -m qlib.run.get_data qlib_data --target_dir ~/.qlib/qlib_data/cn_data --region cn
-   --interval 1d` (Qlib's documented download). If the downloaded bundle ends before 2025-06-30, update it with
-   Qlib's Yahoo collector (upstream `scripts/data_collector/yahoo/collector.py`, `update_data_to_bin`; and the index
-   collector under `scripts/data_collector/cn_index/` for CSI300/CSI500/CSI800 membership). These collectors are not
-   vendored here (the vendored Qlib is the Python package only); use the upstream Qlib repository.
-   *Open point:* the exact download/update commands that produced the study's `cn_data` (created 2024-12-15,
-   last updated 2026-01-06) were not recorded in the repository; the authors should add them.
+1. **Source data.** Download release 2026-01-06 of `github.com/chenditc/investment_data`
+   (`https://github.com/chenditc/investment_data/releases/download/2026-01-06/qlib_bin.tar.gz`, 492,828,671 bytes,
+   sha256 `556f9da869f01184bd44a1d3f8f9ff8bbdb3b031f8b8fccaaa6b120803ac50e4`) and unpack it with `--strip-components=1`. Qlib's documentation
+   currently points to this community dataset because Qlib's official dataset is disabled. On 2026-12-11 every one of
+   its 60,168 files was byte-identical to the study's `cn_data`. Releases are published daily; use this tag, not
+   `latest`. `rebuild_data.sh download` does this and checks the sha256.
 2. **Cut at 2025-06-30.** `python rsi_engine/seal/build_dev_provider.py --source <cn_data> --out <dev> --cutoff 2025-06-30`.
 3. **CSI100 index (public, no account).** `python scripts/fetch_csi100_csindex.py fetch --base-provider <dev> --out <fetch>`
    and `python scripts/fetch_csi100_csindex.py patch --base-provider <dev> --fetched <fetch> --out <provider_v3>`. The
@@ -111,10 +112,8 @@ you want to build bundles (the builders write to hard-coded `/data/rsi_export/..
 
 ## 3. Why byte-identical reconstruction may fail
 
-- **Moving snapshot.** Qlib's downloadable CN bundle and its collectors are updated over time; Yahoo Finance revises
-  history, corporate-action factors and delisting coverage. A bundle downloaded later can differ in prices,
-  adjustment factors, calendars and constituent intervals, and any such difference changes Alpha158 features and
-  the daily cross-sections.
+- **Pinned release.** The base data are byte-identical to a fixed public release (step 1). If that release were
+  withdrawn, a later release would differ (history revisions, adjustment factors, constituents).
 - **CSI100 from a public source.** The public CSIndex series agrees with the study's Tushare copy only to rounding
   (step 3), so a provider rebuilt from public sources differs from the study's in five `sh000903` files, and every
   bundle whose market features read that series differs accordingly. The differences are at the 1e-6 relative level.
@@ -131,6 +130,7 @@ P_stop mean IC, time-forcing outcome); per-file sha256 of the provider; bundle m
 
 Not released: raw or adjusted prices, volumes, index series, constituent lists, Alpha158 features, labels, data
 bundles (samplers), per-stock predictions, trained weights, and the Tushare fetch archive. Prices and constituent
-histories remain under the terms of their sources (Qlib / Yahoo Finance, China Securities Index, Tushare). The
+histories remain under the terms of their sources (chenditc/investment_data, Apache-2.0; China Securities Index;
+Tushare for the study's original CSI100 copy). The
 daily IC is a single cross-sectional rank statistic per day and run; it does not allow prices or per-stock values
 to be reconstructed.
