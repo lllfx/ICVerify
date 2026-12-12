@@ -202,4 +202,17 @@ the only change to frozen code on that branch is the bundle path in `origins.py`
 
 ## Citation
 
-TBD (KDD 2027 Datasets and Benchmarks track submission).
+Fengxin Li and Xiaofeng Zhang. ICVerify: Can We Tell Stock-Ranking Models Apart? A Preregistered Audit of
+Cross-Sectional IC Comparisons. Under review, 2026.
+
+```bibtex
+@misc{li2026icverify,
+  author = {Li, Fengxin and Zhang, Xiaofeng},
+  title  = {{ICVerify}: Can We Tell Stock-Ranking Models Apart? A Preregistered Audit of Cross-Sectional {IC} Comparisons},
+  year   = {2026},
+  note   = {Under review},
+  url    = {https://github.com/lllfx/ICVerify}
+}
+```
+
+Contact: Xiaofeng Zhang (corresponding author), Harbin Institute of Technology, Shenzhen.
