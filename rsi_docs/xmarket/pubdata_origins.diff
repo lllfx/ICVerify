@@ -1,0 +1,15 @@
+diff --git a/rsi_engine/xmarket/origins.py b/rsi_engine/xmarket/origins.py
+index bf9c195..d1637af 100644
+--- a/rsi_engine/xmarket/origins.py
++++ b/rsi_engine/xmarket/origins.py
+@@ -41,8 +41,8 @@ DESCRIPTIVE = {"csi300": tuple("Y%d" % y for y in range(2016, 2022))}  # exposed
+ # parent recipe carries its universe's values, because struct_lib builds CMR-Net from the recipe.
+ CMR_STRUCTURE = {"csi300": {"down_count": 1, "delays": [1, 5]}, "csi800": {"down_count": 2, "delays": [1, 3, 5]}}
+ REUSED_MODELS = ("gru", "master", "cmrnet")  # pilot runs reused on CSI300 Y2022-Y2024 (prereg section 4)
+-PILOT_BUNDLES = Path("/data/rsi_export/aprime")
+-BUNDLES = Path("/data/rsi_export/xmarket")
++PILOT_BUNDLES = Path("/data/rsi_export/aprime_pub")  # pubdata branch (addendum P): public-data bundles
++BUNDLES = Path("/data/rsi_export/xmarket_pub")  # pubdata branch (addendum P): public-data bundles
+ 
+ 
+ def _spec(year):

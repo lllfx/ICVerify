@@ -48,8 +48,40 @@ def check_equal_cost():
     return {"1x3": years["correct_rate"], "3x1": seeds["correct_rate"]}
 
 
+def check_seed_offset():
+    """A per-seed annual mean offset (post hoc, 2026-12-11) makes single-seed claims at zero effect far more frequent,
+    and averaging seeds shrinks it; offset 0 keeps the original model."""
+    one = B.simulate(SD, PHI, 0.1, 1, 1, 0.0, reps=1500, rng=np.random.default_rng(7), seed_offset_sd=0.02)
+    three = B.simulate(SD, PHI, 0.1, 3, 1, 0.0, reps=1500, rng=np.random.default_rng(8), seed_offset_sd=0.02)
+    none = B.simulate(SD, PHI, 0.1, 1, 1, 0.0, reps=1500, rng=np.random.default_rng(9), seed_offset_sd=0.0)
+    assert one["wrong_claim_rate"] >= 0.20, one
+    assert one["wrong_claim_rate"] - three["wrong_claim_rate"] >= 0.05, (one, three)
+    assert none["wrong_claim_rate"] <= 0.05 + 3 * np.sqrt(0.05 * 0.95 / 1500) + 0.02, none
+    return {"one_seed": one["wrong_claim_rate"], "three_seeds": three["wrong_claim_rate"], "no_offset": none["wrong_claim_rate"]}
+
+
+def check_estimate_noise():
+    """estimate_noise() recovers the daily SD, the one-seed daily share and a planted seed offset."""
+    rng = np.random.default_rng(11)
+    S, T, years, sd_c, sd_s, sd_b = 3, 2000, 6, 0.08, 0.04, 0.010
+    parts = []
+    for _ in range(years):
+        common = B.ar1(rng, T, PHI, sd_c ** 2)
+        parts.append(np.array([common + B.ar1(rng, T, PHI, sd_s ** 2) + rng.normal(0, sd_b) for _ in range(S)]))
+    est = B.estimate_noise(parts)
+    total = np.sqrt(sd_c ** 2 + sd_s ** 2)
+    assert abs(est["daily_sd"] - total) < 0.1 * total, est
+    assert abs(est["seed_share"] - sd_s ** 2 / total ** 2) < 0.05, est
+    assert abs(est["ar1"] - PHI) < 0.05, est
+    assert 0.005 < est["seed_offset_sd"] < 0.016, est  # 18 seed-years: a loose but informative band
+    flat = B.estimate_noise([p - p.mean(axis=1, keepdims=True) + p.mean() for p in parts])
+    assert flat["seed_offset_sd"] < 0.004, flat  # offsets removed -> nothing beyond daily noise
+    return est
+
+
 def main():
-    out = {"size": check_size(), "power": check_power(), "seeds": check_seeds(), "equal_cost": check_equal_cost()}
+    out = {"size": check_size(), "power": check_power(), "seeds": check_seeds(), "equal_cost": check_equal_cost(),
+           "seed_offset": check_seed_offset(), "estimate_noise": check_estimate_noise()}
     print(out)
     print("all checks passed")
 

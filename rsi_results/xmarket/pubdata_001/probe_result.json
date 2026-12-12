@@ -1,0 +1,119 @@
+{
+ "affected": [
+  "master"
+ ],
+ "unaffected": [
+  "lgbm",
+  "lgbm_lr005",
+  "lgbm_pilot",
+  "gru",
+  "cmrnet",
+  "timemixer",
+  "itransformer",
+  "duet",
+  "lift"
+ ],
+ "time_forcing_failures": [],
+ "cells": {
+  "csi800/lgbm/Y2016": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi300/lgbm/Y2022": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi800/lgbm_lr005/Y2016": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi300/lgbm_lr005/Y2022": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi800/lgbm_pilot/Y2016": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi300/lgbm_pilot/Y2022": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi800/gru/Y2016": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi300/gru/Y2022": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi800/master/Y2016": {
+   "state_equal": false,
+   "pstop_equal": false,
+   "time_forcing_passed": true
+  },
+  "csi300/master/Y2022": {
+   "state_equal": false,
+   "pstop_equal": false,
+   "time_forcing_passed": true
+  },
+  "csi800/cmrnet/Y2016": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi300/cmrnet/Y2022": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi800/timemixer/Y2016": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi300/timemixer/Y2022": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi800/itransformer/Y2016": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi300/itransformer/Y2022": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi800/duet/Y2016": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi300/duet/Y2022": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi800/lift/Y2016": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  },
+  "csi300/lift/Y2022": {
+   "state_equal": true,
+   "pstop_equal": true,
+   "time_forcing_passed": true
+  }
+ }
+}

@@ -1,4 +1,4 @@
-"""Export the per-run daily rank IC of the ICVerify study into one compact table.
+"""Export the per-run daily IC of the ICVerify study into one compact table.
 
 Reads every formal run   <runs>/<universe>/<model>/<origin>/seed_<s>/result.json
 and every reused pilot run <pilot-runs>/<model>/<T1|T2|T3>/seed_<s>/result.json (CSI300 Y2022-Y2024, the runs that
@@ -7,7 +7,7 @@ per trading day:
 
     universe, model, rule, origin, seed, source, block, date, daily_ic
 
-The table contains only daily cross-sectional rank IC values (one number per run and day).  It contains no per-stock
+The table contains only daily cross-sectional IC values (Pearson correlation of predictions with raw labels) (one number per run and day).  It contains no per-stock
 prediction, no feature, no label and no price.  A second file, runs.csv, lists one row per run with the sha256 of its
 result.json and of the data bundle manifest it was trained on, the selected epoch / boosting round, the training
 seconds, the P_stop mean IC and the time-forcing outcome of the analysis rule (the two fields the frozen stopping

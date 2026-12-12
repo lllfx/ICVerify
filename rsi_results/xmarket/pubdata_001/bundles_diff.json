@@ -1,0 +1,148 @@
+{
+ "csi300/Y2016": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi300/Y2017": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi300/Y2018": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi300/Y2019": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi300/Y2020": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi300/Y2021": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi300/Y2022": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi300/Y2023": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi300/Y2024": [
+  "EXT_sampler.pkl",
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi800/Y2016": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi800/Y2017": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi800/Y2018": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi800/Y2019": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi800/Y2020": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi800/Y2021": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi800/Y2022": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi800/Y2023": [
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ],
+ "csi800/Y2024": [
+  "EXT_sampler.pkl",
+  "P_fit_sampler.pkl",
+  "P_stop_sampler.pkl",
+  "TEST_sampler.pkl",
+  "build_manifest.json",
+  "processors.pkl",
+  "provider_snapshot.json"
+ ]
+}

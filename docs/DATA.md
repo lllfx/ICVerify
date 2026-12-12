@@ -1,6 +1,6 @@
 # Data: sources, reconstruction and redistribution boundary
 
-ICVerify introduces one derived dataset (daily rank IC per run, `data/daily_ic/`, described in `DATASHEET.md`). It
+ICVerify introduces one derived dataset (daily IC per run, `data/daily_ic/`, described in `DATASHEET.md`). It
 does not redistribute market data. This document explains where the market data came from, how to rebuild the
 Qlib provider and the 18 data bundles the models were trained on, and how to check a rebuild against the
 checksums recorded during the study.
@@ -125,7 +125,7 @@ you want to build bundles (the builders write to hard-coded `/data/rsi_export/..
 
 ## 4. Redistribution boundary
 
-Released: the derived daily rank IC per run and day; per-run metadata (hashes, selected epoch, training seconds,
+Released: the derived daily IC per run and day; per-run metadata (hashes, selected epoch, training seconds,
 P_stop mean IC, time-forcing outcome); per-file sha256 of the provider; bundle manifests (hashes); code.
 
 Not released: raw or adjusted prices, volumes, index series, constituent lists, Alpha158 features, labels, data

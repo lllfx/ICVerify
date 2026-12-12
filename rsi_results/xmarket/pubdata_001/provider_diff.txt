@@ -1,0 +1,7 @@
+Files /data/rsi_export/pubdata/provider_pub/features/sh000903/amount.day.bin and rsi_runs/specpilot_v2_data/provider_v3/features/sh000903/amount.day.bin differ
+Files /data/rsi_export/pubdata/provider_pub/features/sh000903/close.day.bin and rsi_runs/specpilot_v2_data/provider_v3/features/sh000903/close.day.bin differ
+Files /data/rsi_export/pubdata/provider_pub/features/sh000903/high.day.bin and rsi_runs/specpilot_v2_data/provider_v3/features/sh000903/high.day.bin differ
+Files /data/rsi_export/pubdata/provider_pub/features/sh000903/low.day.bin and rsi_runs/specpilot_v2_data/provider_v3/features/sh000903/low.day.bin differ
+Files /data/rsi_export/pubdata/provider_pub/features/sh000903/open.day.bin and rsi_runs/specpilot_v2_data/provider_v3/features/sh000903/open.day.bin differ
+Files /data/rsi_export/pubdata/provider_pub/index_supplement_manifest.json and rsi_runs/specpilot_v2_data/provider_v3/index_supplement_manifest.json differ
+Files /data/rsi_export/pubdata/provider_pub/MANIFEST.json and rsi_runs/specpilot_v2_data/provider_v3/MANIFEST.json differ

@@ -1,11 +1,11 @@
-# Datasheet: ICVerify daily rank IC
+# Datasheet: ICVerify daily IC
 
 Following Gebru et al., "Datasheets for Datasets" (2021). Covers `data/daily_ic/`.
 
 ## Motivation
 
 **For what purpose was the dataset created?** To make the evidence of a preregistered audit of architecture
-comparisons in stock ranking reusable. The audit asks whether differences in daily cross-sectional rank IC between
+comparisons in stock ranking reusable. The audit asks whether differences in daily cross-sectional IC (Pearson correlation of predictions with raw five-day returns) between
 eight models can be verified at a realistic budget (seeds x evaluation years) and how the uncertainty splits into a
 component shared by all seeds and a seed-specific component. The daily IC series are the complete input of the
 frozen analysis (`rsi_engine/xmarket/analyze.py`), so the analysis can be rerun, extended (other tests, other
@@ -117,7 +117,7 @@ transaction costs or capacity. Development and descriptive years must not be pre
 ## Distribution
 
 **How distributed?** With this repository. **When?** With the KDD 2027 Datasets and Benchmarks submission.
-**License:** TBD by the authors; proposed CC BY 4.0 for the derived daily-IC files. **Third-party restrictions:**
+**License:** CC BY 4.0 for the derived daily-IC files (`data/LICENSE`). **Third-party restrictions:**
 none on the derived statistics as far as the authors know; the underlying market data are not redistributed and
 remain under their sources' terms.
 

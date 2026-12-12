@@ -1,7 +1,7 @@
 # ICVerify
 
 ICVerify is a preregistered audit of a narrow question: **when two stock-ranking architectures differ in daily
-cross-sectional rank IC, can the difference be verified at a realistic training budget, and where does the
+cross-sectional IC (Pearson correlation of predictions with raw returns), can the difference be verified at a realistic training budget, and where does the
 uncertainty come from?** It trains eight models (LightGBM, GRU, MASTER, CMR-Net, TimeMixer, iTransformer, DUET,
 LIFT) on two Chinese A-share universes (CSI800, confirmatory; CSI300, descriptive), nine yearly forward origins
 (Y2016 to Y2024) and three seeds per cell, and analyses the resulting 540 runs with a frozen, timestamped analysis.
@@ -12,7 +12,8 @@ This repository releases:
   byte-identical to the preregistered freeze;
 - the preregistration, the freeze record and its OpenTimestamps proof;
 - the outcome of the single preregistered analysis run, with its logs and pre-analysis checks;
-- **the derived dataset**: daily rank IC of every run (212,586 rows; 540 runs), plus a per-run index;
+- **the derived dataset**: daily IC of every run (212,586 rows; 540 runs), plus a per-run index, and the daily IC of the
+  54 MASTER runs of the public-data replication (`data/daily_ic_pubdata_master/`, 38,652 rows);
 - scripts that rebuild the market-data provider and the 18 data bundles from public sources and check them
   against the recorded checksums.
 
@@ -149,6 +150,17 @@ python scripts/export_daily_ic.py --runs rsi_runs/xmarket/formal_001 --pilot-run
 `analyze.py` refuses to write into an existing output directory; the study's own output is
 `rsi_results/xmarket/formal_001/`.
 
+## Public-data replication (addendum P)
+
+A second preregistration (`rsi_docs/xmarket/XMARKET_PREREG_v1_ADDENDUM_PUBDATA_20261211.md`, frozen and timestamped
+before any of its runs; proof in `rsi_results/xmarket/pubdata_001/`) rebuilt every input from account-free public
+sources (investment_data release 2026-01-06 and the CSIndex CSI100 series) and reran the frozen analysis.
+Only the five CSI100 value files changed; a probe showed that only MASTER reads the affected market features, so
+its 54 runs were retrained (`data/daily_ic_pubdata_master/`) and the other arms' runs reused. All three replication
+criteria hold: the outcome case (B), the CSI800 verdicts of H1-H3, and Family 1 (change 2.3e-6). Code:
+`rsi_engine/xmarket/{run_pubdata.sh,probe_compare.py,assemble_runs.py,compare_pubdata.py,fetch_csi100_csindex.py}`;
+the only change to frozen code on that branch is the bundle path in `origins.py` (`rsi_docs/xmarket/pubdata_origins.diff`).
+
 ## Verification done for this release
 
 - All 11 frozen code/manifest files are byte-identical to the freeze commit (`git show 927c972:<path> | sha256sum`)
@@ -178,9 +190,9 @@ python scripts/export_daily_ic.py --runs rsi_runs/xmarket/formal_001 --pilot-run
 
 ## Licenses
 
-- Code written for this study: MIT (`LICENSE`). Proposed; to be confirmed by the authors.
-- Derived daily-IC files (`data/daily_ic/`) and checksums (`data/provider_checksums/`): **license TBD by the
-  authors; proposed CC BY 4.0.**
+- Code written for this study: MIT (`LICENSE`).
+- Derived data (`data/daily_ic/`, `data/daily_ic_pubdata_master/`) and checksums (`data/provider_checksums/`):
+  Creative Commons Attribution 4.0 International (CC BY 4.0, `data/LICENSE`).
 - Third-party code keeps its own license: vendored Qlib (MIT, Microsoft; `AAAI27_Code_and_Data_Supplement_20260729/third_party/qlib/LICENSE`),
   Qlib's example config (`third_party/qlib_examples/`, MIT, from Qlib commit `2e9a00a9`), and baseline model and
   layer code that may be adapted from previously released research software (MASTER, TimeMixer, iTransformer,

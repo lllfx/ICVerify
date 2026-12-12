@@ -1,0 +1,409 @@
+{
+ "judgement": {
+  "P1": true,
+  "P2": true,
+  "P3": true,
+  "replicated": true
+ },
+ "family_1": {
+  "main": 0.003640038015805464,
+  "pub": 0.0036423110449477184,
+  "change": 2.2730291422542667e-06
+ },
+ "verdicts": {
+  "main": {
+   "family_1": {
+    "csi800": "inconclusive"
+   },
+   "H1": {
+    "csi800": true
+   },
+   "H2": {
+    "csi800": true
+   },
+   "H3": {
+    "csi800": true
+   },
+   "H3_pooled": true,
+   "descriptive_csi300": {
+    "family_1": {
+     "csi300": "inconclusive"
+    },
+    "H1": {
+     "csi300": true
+    },
+    "H2": {
+     "csi300": true
+    },
+    "H3": {
+     "csi300": true
+    },
+    "H3_pooled": true
+   },
+   "case": {
+    "case": "B",
+    "claim": "Noise-structure regularities confirmed on CSI800, plus power curves and the budget tool; no ranking of models.",
+    "per_hypothesis": {
+     "H1": "confirmed",
+     "H2": "confirmed",
+     "H3": "confirmed"
+    },
+    "family_1": "family 1 (the average neural model minus LightGBM on CSI800) is reported as the confirmatory model comparison in every case; the case governs only the claims about H1-H3"
+   }
+  },
+  "pub": {
+   "family_1": {
+    "csi800": "inconclusive"
+   },
+   "H1": {
+    "csi800": true
+   },
+   "H2": {
+    "csi800": true
+   },
+   "H3": {
+    "csi800": true
+   },
+   "H3_pooled": true,
+   "descriptive_csi300": {
+    "family_1": {
+     "csi300": "inconclusive"
+    },
+    "H1": {
+     "csi300": true
+    },
+    "H2": {
+     "csi300": true
+    },
+    "H3": {
+     "csi300": true
+    },
+    "H3_pooled": true
+   },
+   "case": {
+    "case": "B",
+    "claim": "Noise-structure regularities confirmed on CSI800, plus power curves and the budget tool; no ranking of models.",
+    "per_hypothesis": {
+     "H1": "confirmed",
+     "H2": "confirmed",
+     "H3": "confirmed"
+    },
+    "family_1": "family 1 (the average neural model minus LightGBM on CSI800) is reported as the confirmatory model comparison in every case; the case governs only the claims about H1-H3"
+   }
+  }
+ },
+ "P4": {
+  "confirmatory": {
+   "family_2": {
+    "csi800/gru-lgbm": {
+     "main": 0.00851274176622251,
+     "pub": 0.00851274176622251,
+     "state_main": "better",
+     "state_pub": "better"
+    },
+    "csi800/master-lgbm": {
+     "main": 0.002768998594414895,
+     "pub": 0.0027849097984106873,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi800/cmrnet-lgbm": {
+     "main": 0.00869005752486788,
+     "pub": 0.00869005752486788,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi800/timemixer-lgbm": {
+     "main": -0.0025110682175493366,
+     "pub": -0.0025110682175493366,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi800/itransformer-lgbm": {
+     "main": 0.0019123918340632749,
+     "pub": 0.0019123918340632749,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi800/duet-lgbm": {
+     "main": 0.003246825187819066,
+     "pub": 0.003246825187819066,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi800/lift-lgbm": {
+     "main": 0.0028603194207999574,
+     "pub": 0.0028603194207999574,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    }
+   },
+   "family_3_state_changes": []
+  },
+  "descriptive_csi300": {
+   "family_2": {
+    "csi300/gru-lgbm": {
+     "main": 6.032242384295005e-05,
+     "pub": 6.032242384295005e-05,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi300/master-lgbm": {
+     "main": 0.0006076379145587238,
+     "pub": 0.0006691011801725702,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi300/cmrnet-lgbm": {
+     "main": 0.002389457990734805,
+     "pub": 0.002389457990734805,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi300/timemixer-lgbm": {
+     "main": -0.008412232939440899,
+     "pub": -0.008412232939440899,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi300/itransformer-lgbm": {
+     "main": -0.0008870820868437773,
+     "pub": -0.0008870820868437773,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi300/duet-lgbm": {
+     "main": 0.0015579915792391463,
+     "pub": 0.0015579915792391463,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    },
+    "csi300/lift-lgbm": {
+     "main": 0.0007114588704953391,
+     "pub": 0.0007114588704953391,
+     "state_main": "inconclusive",
+     "state_pub": "inconclusive"
+    }
+   },
+   "family_3_state_changes": []
+  },
+  "affected_runs": {
+   "csi300/master/Y2016/0": {
+    "corr": 0.9999465494295848,
+    "mean_abs_diff": 0.0014183996263115904
+   },
+   "csi300/master/Y2016/1": {
+    "corr": 0.9999494559146632,
+    "mean_abs_diff": 0.001461219161303239
+   },
+   "csi300/master/Y2016/2023": {
+    "corr": 0.9999360186299493,
+    "mean_abs_diff": 0.0014462957474245899
+   },
+   "csi300/master/Y2017/0": {
+    "corr": 0.9996212677868297,
+    "mean_abs_diff": 0.002758594869752104
+   },
+   "csi300/master/Y2017/1": {
+    "corr": 0.9998770486053558,
+    "mean_abs_diff": 0.0016837761866168234
+   },
+   "csi300/master/Y2017/2023": {
+    "corr": 0.9999086299679069,
+    "mean_abs_diff": 0.001536747390785411
+   },
+   "csi300/master/Y2018/0": {
+    "corr": 0.999875269539239,
+    "mean_abs_diff": 0.0019857361167857314
+   },
+   "csi300/master/Y2018/1": {
+    "corr": 0.9998727910697851,
+    "mean_abs_diff": 0.001743783748971064
+   },
+   "csi300/master/Y2018/2023": {
+    "corr": 0.9998745383789048,
+    "mean_abs_diff": 0.001694491409363654
+   },
+   "csi300/master/Y2019/0": {
+    "corr": 0.9998912559798093,
+    "mean_abs_diff": 0.0015194829089806756
+   },
+   "csi300/master/Y2019/1": {
+    "corr": 0.9998677386651139,
+    "mean_abs_diff": 0.0016068219975387864
+   },
+   "csi300/master/Y2019/2023": {
+    "corr": 0.9999133808288543,
+    "mean_abs_diff": 0.0014950577862067104
+   },
+   "csi300/master/Y2020/0": {
+    "corr": 0.9997738091674061,
+    "mean_abs_diff": 0.002288398042407326
+   },
+   "csi300/master/Y2020/1": {
+    "corr": 0.9998133587481488,
+    "mean_abs_diff": 0.001927653244108057
+   },
+   "csi300/master/Y2020/2023": {
+    "corr": 0.9998242731906816,
+    "mean_abs_diff": 0.0021898565928192477
+   },
+   "csi300/master/Y2021/0": {
+    "corr": 0.9997958319569095,
+    "mean_abs_diff": 0.0023315921984602603
+   },
+   "csi300/master/Y2021/1": {
+    "corr": 0.9998256893740596,
+    "mean_abs_diff": 0.0018669775398608536
+   },
+   "csi300/master/Y2021/2023": {
+    "corr": 0.9998109798478353,
+    "mean_abs_diff": 0.0021650834064376265
+   },
+   "csi300/master/Y2022/0": {
+    "corr": 0.9996330275702711,
+    "mean_abs_diff": 0.003085929935945409
+   },
+   "csi300/master/Y2022/1": {
+    "corr": 0.9996281437749249,
+    "mean_abs_diff": 0.0032336733865755865
+   },
+   "csi300/master/Y2022/2023": {
+    "corr": 0.9999011326662453,
+    "mean_abs_diff": 0.0018702319358023154
+   },
+   "csi300/master/Y2023/0": {
+    "corr": 0.9997320655485291,
+    "mean_abs_diff": 0.002516112802473346
+   },
+   "csi300/master/Y2023/1": {
+    "corr": 0.9991180011289224,
+    "mean_abs_diff": 0.004119938541490457
+   },
+   "csi300/master/Y2023/2023": {
+    "corr": 0.9996607781121314,
+    "mean_abs_diff": 0.002501355395962343
+   },
+   "csi300/master/Y2024/0": {
+    "corr": 0.9997947011324598,
+    "mean_abs_diff": 0.003185140564719592
+   },
+   "csi300/master/Y2024/1": {
+    "corr": 0.9998370999812607,
+    "mean_abs_diff": 0.002510224932953337
+   },
+   "csi300/master/Y2024/2023": {
+    "corr": 0.999717589612086,
+    "mean_abs_diff": 0.003747949398714817
+   },
+   "csi800/master/Y2016/0": {
+    "corr": 0.999952978777376,
+    "mean_abs_diff": 0.0009833509927826387
+   },
+   "csi800/master/Y2016/1": {
+    "corr": 0.9999587664952501,
+    "mean_abs_diff": 0.0010240716539846742
+   },
+   "csi800/master/Y2016/2023": {
+    "corr": 0.999959006772579,
+    "mean_abs_diff": 0.000943321699583462
+   },
+   "csi800/master/Y2017/0": {
+    "corr": 0.9999448311549458,
+    "mean_abs_diff": 0.0009359988370658403
+   },
+   "csi800/master/Y2017/1": {
+    "corr": 0.9999349472898408,
+    "mean_abs_diff": 0.0009125629419439211
+   },
+   "csi800/master/Y2017/2023": {
+    "corr": 0.9999493498095282,
+    "mean_abs_diff": 0.0008985991224663929
+   },
+   "csi800/master/Y2018/0": {
+    "corr": 0.9999267810148318,
+    "mean_abs_diff": 0.0011023576522383029
+   },
+   "csi800/master/Y2018/1": {
+    "corr": 0.9999306975542519,
+    "mean_abs_diff": 0.0010145821656999485
+   },
+   "csi800/master/Y2018/2023": {
+    "corr": 0.9999231214663669,
+    "mean_abs_diff": 0.0010708980784505605
+   },
+   "csi800/master/Y2019/0": {
+    "corr": 0.99990865827396,
+    "mean_abs_diff": 0.0010620292996338558
+   },
+   "csi800/master/Y2019/1": {
+    "corr": 0.999924662469127,
+    "mean_abs_diff": 0.0009505774186859234
+   },
+   "csi800/master/Y2019/2023": {
+    "corr": 0.9999412145346783,
+    "mean_abs_diff": 0.0009541673264253523
+   },
+   "csi800/master/Y2020/0": {
+    "corr": 0.9999353314548034,
+    "mean_abs_diff": 0.0009846960473782688
+   },
+   "csi800/master/Y2020/1": {
+    "corr": 0.9999112611492506,
+    "mean_abs_diff": 0.0010401414634120456
+   },
+   "csi800/master/Y2020/2023": {
+    "corr": 0.9999274279549405,
+    "mean_abs_diff": 0.0011180571723434355
+   },
+   "csi800/master/Y2021/0": {
+    "corr": 0.9998710839490804,
+    "mean_abs_diff": 0.0014051929386391473
+   },
+   "csi800/master/Y2021/1": {
+    "corr": 0.9998768569518254,
+    "mean_abs_diff": 0.001097324480951919
+   },
+   "csi800/master/Y2021/2023": {
+    "corr": 0.9998495633845593,
+    "mean_abs_diff": 0.0014515096436804374
+   },
+   "csi800/master/Y2022/0": {
+    "corr": 0.9999124127660853,
+    "mean_abs_diff": 0.0012601792962123309
+   },
+   "csi800/master/Y2022/1": {
+    "corr": 0.9998895789325013,
+    "mean_abs_diff": 0.001336557533214124
+   },
+   "csi800/master/Y2022/2023": {
+    "corr": 0.9999190773404358,
+    "mean_abs_diff": 0.0013324651846056653
+   },
+   "csi800/master/Y2023/0": {
+    "corr": 0.9998468847430013,
+    "mean_abs_diff": 0.0016046763941335391
+   },
+   "csi800/master/Y2023/1": {
+    "corr": 0.9999184522416034,
+    "mean_abs_diff": 0.001193601697967931
+   },
+   "csi800/master/Y2023/2023": {
+    "corr": 0.9998100783280089,
+    "mean_abs_diff": 0.0016721112647012726
+   },
+   "csi800/master/Y2024/0": {
+    "corr": 0.999857024779538,
+    "mean_abs_diff": 0.0021825781981218545
+   },
+   "csi800/master/Y2024/1": {
+    "corr": 0.9999030759061815,
+    "mean_abs_diff": 0.0018329322690310377
+   },
+   "csi800/master/Y2024/2023": {
+    "corr": 0.9998730116992045,
+    "mean_abs_diff": 0.0021818657236954988
+   }
+  }
+ }
+}

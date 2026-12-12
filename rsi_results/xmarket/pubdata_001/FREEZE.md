@@ -1,0 +1,42 @@
+# 冻结记录：补充预登记 P（公开数据来源复现）
+
+- 冻结 commit：`7b585009915c03886426ccf23ec0a09f356954be`（分支 pubdata）
+- 冻结时间：2026-12-11 21:39:57 +0800
+- 主研究冻结 commit：`927c9729480c16e28abd76d4a133c3a345143bee`（不变）
+- investment_data 2026-01-06 qlib_bin.tar.gz sha256：`556f9da869f01184bd44a1d3f8f9ff8bbdb3b031f8b8fccaaa6b120803ac50e4`
+- CSIndex 存档 fetch_manifest.json sha256：`75c1ca01992d3b0305795a1a9f88e3eb64cd700d7b910700ce748831599417dd`
+- 外部时间戳：OpenTimestamps，2026-12-11 提交；被时间戳的文件为 pubdata_freeze.zip（sha256 f6df5898193de2a4f22821f1e303754bb044014821faf315e1d7ef7f17d15f85），证明为同目录 pubdata_freeze.zip.ots；2026-12-12 升级后锚定比特币区块 979697
+
+## 冻结文件 sha256（于冻结 commit）
+
+```
+dc2b5c49e031868989ae04f28cf0c5516c5472483e162dbfb0bc3a4dec866b7e  rsi_docs/xmarket/XMARKET_PREREG_v1_ADDENDUM_PUBDATA_20261211.md
+2341fb68ed363b562f597f31384860c0ac7011e015431125e1899e33a3be0ce9  rsi_engine/xmarket/origins.py
+3f20391a4b3f6231d32239ba3c56c34f06f3b5c6f6f32ba9fb70c5607ccc1e82  rsi_engine/xmarket/run_pubdata.sh
+84a22b710eb37c2c281426af1a221116d333696af0001f60aa7993cd0defff29  rsi_engine/xmarket/probe_compare.py
+48ec122195b46c4236099c59439f1cade0372ec249d769b2473691bfdfbfea4c  rsi_engine/xmarket/assemble_runs.py
+27691d7e47cb0a07e32ac6c2492915a74922f0c3033442da2f406ddc4a0d8eda  rsi_engine/xmarket/compare_pubdata.py
+97f30800c52fa693116088d343d647c1e3c9ec4111a90025e31b69f0f84b8f68  rsi_engine/xmarket/fetch_csi100_csindex.py
+e55db814e5d08bd6c151c3c7efb298ba17697797fcf813467e9f122e73a1d0c4  rsi_engine/xmarket/test_pubdata.py
+331ec3b19855bc766ee712da5b3516c9b9da8e11e8d1c8ab6579177c4b6b3df3  rsi_engine/xmarket/analyze.py
+e60901becd48c0d2e8c158a39bf8adba49d0fbbbcff9c635851d17b419b09b52  rsi_engine/xmarket/stats.py
+18113ab0d894bcd551a0393de49df9d51e3f7efd1492f66429d5c19624981261  rsi_engine/xmarket/model_job.py
+519517ea7dcbc8797739aae99cd34cc81b97366eef35382a60baa05cb93adcd8  rsi_engine/xmarket/run_formal.sh
+1483d9139fe708a642a4079504bcb6b6394eb4ab103ce75973e8b73acbc80636  rsi_engine/xmarket/run_queue.py
+8db2ace7067630771366cc93d50cf223b70b6299b6cc82611ca07987c042afeb  rsi_engine/xmarket/check_runs.py
+be54141471c3a2752bfc606599a3028b8d590398a4c87a0f45d37302977933c1  rsi_engine/xmarket/bundle_manifest.py
+371457fc637beede79609bccbb38c54d95ca06d7db3207422e5c7e9ddd4d70bb  rsi_engine/xmarket/build_origin.py
+76181ff3307c186a1d525742bb1e3bf0c7dbea52feef785f2d0e7ed224613213  rsi_engine/aprime/build_origin.py
+2b096f4b51e3314dcbd72da25609f52de87d6128a0f4ec4eb0bc173e329636d8  rsi_engine/seal/build_dev_provider.py
+```
+
+## 冻结前测试（默认参数，pubdata 分支）
+
+```
+test_origins: ok test_settings_follow_the_paper_file
+test_stats: all checks passed
+test_bundle_manifest: all checks passed
+test_check_runs: all checks passed
+test_budget: all checks passed
+test_pubdata: all checks passed
+```
