@@ -13,7 +13,8 @@ This repository releases:
 - the preregistration, the freeze record and its OpenTimestamps proof;
 - the outcome of the single preregistered analysis run, with its logs and pre-analysis checks;
 - **the derived dataset**: daily IC of every run (212,586 rows; 540 runs), plus a per-run index, and the daily IC of the
-  54 MASTER runs of the public-data replication (`data/daily_ic_pubdata_master/`, 38,652 rows);
+  54 MASTER runs of the public-data replication (`data/daily_ic_pubdata_master/`, 38,652 rows) and the 27 runs of
+  the post-hoc MASTER check (`data/daily_ic_posthoc_master_beta2/`);
 - scripts that rebuild the market-data provider and the 18 data bundles from public sources and check them
   against the recorded checksums.
 
@@ -160,6 +161,15 @@ its 54 runs were retrained (`data/daily_ic_pubdata_master/`) and the other arms'
 criteria hold: the outcome case (B), the CSI800 verdicts of H1-H3, and Family 1 (change 2.3e-6). Code:
 `rsi_engine/xmarket/{run_pubdata.sh,probe_compare.py,assemble_runs.py,compare_pubdata.py,fetch_csi100_csindex.py}`;
 the only change to frozen code on that branch is the bundle path in `origins.py` (`rsi_docs/xmarket/pubdata_origins.diff`).
+
+## Post-hoc check: MASTER gate temperature on CSI800
+
+The main study ran MASTER with its authors' CSI300 setting (gate temperature 5) in both universes; the original paper
+uses 2 on CSI800. A post-hoc check (plan `rsi_docs/xmarket/POSTHOC_MASTER_BETA2_20261212.md`, committed before its
+runs; the only code change makes the temperature an environment variable with default 5,
+`rsi_docs/xmarket/master_beta2_master_job.diff`) retrained CSI800 MASTER with 2 (27 runs,
+`data/daily_ic_posthoc_master_beta2/`) and reran the frozen analysis (`rsi_results/xmarket/master_beta2_001/`). MASTER
+minus LightGBM moves from +0.0028 to +0.0039 (undecided); the outcome case and every CSI800 verdict are unchanged.
 
 ## Verification done for this release
 

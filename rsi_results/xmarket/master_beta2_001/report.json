@@ -1,0 +1,135 @@
+{
+ "master_minus_lgbm_csi800": {
+  "beta5_main": {
+   "mean": 0.002768998594414895,
+   "ci95": [
+    -0.003914622081066781,
+    0.009452619269896571
+   ],
+   "p": 0.4165650393089808,
+   "state": "inconclusive",
+   "mde80": 0.009541243140138883
+  },
+  "beta2": {
+   "mean": 0.003913814607218964,
+   "ci95": [
+    -0.0033020709288325966,
+    0.011129700143270525
+   ],
+   "p": 0.2875568435458298,
+   "state": "inconclusive",
+   "mde80": 0.010301081062760575
+  }
+ },
+ "family_1_csi800": {
+  "beta5_main": {
+   "mean": 0.003640038015805464,
+   "ci95": [
+    -0.0014234659407575136,
+    0.008703541972368441
+   ],
+   "p": 0.15872652194219514,
+   "state": "inconclusive"
+  },
+  "beta2": {
+   "mean": 0.0038035831604917598,
+   "ci95": [
+    -0.0012419822023636059,
+    0.008849148523347125
+   ],
+   "p": 0.13943948397787512,
+   "state": "inconclusive"
+  }
+ },
+ "verdicts": {
+  "beta5_main": {
+   "family_1": {
+    "csi800": "inconclusive"
+   },
+   "H1": {
+    "csi800": true
+   },
+   "H2": {
+    "csi800": true
+   },
+   "H3": {
+    "csi800": true
+   },
+   "H3_pooled": true,
+   "descriptive_csi300": {
+    "family_1": {
+     "csi300": "inconclusive"
+    },
+    "H1": {
+     "csi300": true
+    },
+    "H2": {
+     "csi300": true
+    },
+    "H3": {
+     "csi300": true
+    },
+    "H3_pooled": true
+   },
+   "case": {
+    "case": "B",
+    "claim": "Noise-structure regularities confirmed on CSI800, plus power curves and the budget tool; no ranking of models.",
+    "per_hypothesis": {
+     "H1": "confirmed",
+     "H2": "confirmed",
+     "H3": "confirmed"
+    },
+    "family_1": "family 1 (the average neural model minus LightGBM on CSI800) is reported as the confirmatory model comparison in every case; the case governs only the claims about H1-H3"
+   }
+  },
+  "beta2": {
+   "family_1": {
+    "csi800": "inconclusive"
+   },
+   "H1": {
+    "csi800": true
+   },
+   "H2": {
+    "csi800": true
+   },
+   "H3": {
+    "csi800": true
+   },
+   "H3_pooled": true,
+   "descriptive_csi300": {
+    "family_1": {
+     "csi300": "inconclusive"
+    },
+    "H1": {
+     "csi300": true
+    },
+    "H2": {
+     "csi300": true
+    },
+    "H3": {
+     "csi300": true
+    },
+    "H3_pooled": true
+   },
+   "case": {
+    "case": "B",
+    "claim": "Noise-structure regularities confirmed on CSI800, plus power curves and the budget tool; no ranking of models.",
+    "per_hypothesis": {
+     "H1": "confirmed",
+     "H2": "confirmed",
+     "H3": "confirmed"
+    },
+    "family_1": "family 1 (the average neural model minus LightGBM on CSI800) is reported as the confirmatory model comparison in every case; the case governs only the claims about H1-H3"
+   }
+  }
+ },
+ "family_2_states_beta2": {
+  "csi800/gru-lgbm": "better",
+  "csi800/master-lgbm": "inconclusive",
+  "csi800/cmrnet-lgbm": "inconclusive",
+  "csi800/timemixer-lgbm": "inconclusive",
+  "csi800/itransformer-lgbm": "inconclusive",
+  "csi800/duet-lgbm": "inconclusive",
+  "csi800/lift-lgbm": "inconclusive"
+ }
+}

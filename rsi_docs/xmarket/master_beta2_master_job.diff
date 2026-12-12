@@ -1,0 +1,14 @@
+diff --git a/rsi_engine/xarch/master_job.py b/rsi_engine/xarch/master_job.py
+index 3651d43..892d5bc 100644
+--- a/rsi_engine/xarch/master_job.py
++++ b/rsi_engine/xarch/master_job.py
+@@ -24,7 +24,8 @@ import struct_job as J
+ 
+ MASTER_SRC = ROOT / "src/master.py"
+ MASTER_CFG = dict(d_feat=158, d_model=256, t_nhead=4, s_nhead=2, T_dropout_rate=0.5, S_dropout_rate=0.5,
+-                  gate_input_start_index=158, gate_input_end_index=221, beta=5)
++                  gate_input_start_index=158, gate_input_end_index=221,
++                  beta=int(os.environ.get("MASTER_BETA", "5")))  # post-hoc check: MASTER_BETA (default 5, frozen)
+ 
+ 
+ def install_master():
