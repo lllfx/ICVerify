@@ -19,10 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----------------------------------------------------------------------------
-Scope (proposed; to be confirmed by the authors): this license covers the code
-written for the study. It does not cover third-party code, which keeps its own
-license (AAAI27_Code_and_Data_Supplement_20260729/third_party/qlib/LICENSE,
-third_party/qlib_examples/), and it does not cover the derived data files under
-data/, whose license is to be decided by the authors (proposed: CC BY 4.0).
